@@ -1,10 +1,10 @@
 eyebrow: About the studio
-title: A Mumbai studio for web, marketing and AI.
+title: A Mumbai studio for CMS websites, AI and web apps.
 paragraphs:
-  - DevXpert Labs builds websites, runs the marketing that fills them, and wires in the AI that follows up every lead. One studio manages the whole thing, with specialists in SEO, e-commerce, LMS, automation and digital marketing behind it.
-  - We pick the simplest setup that genuinely solves your problem, then add AI only where it saves time or wins customers.
+  - DevXpert Labs is a web development studio. CMS websites are our first focus, from WordPress to headless WordPress and Nuxt Content. We then connect them to AI, often through MCP servers we write ourselves.
+  - We also build React web apps for everyday business use. We pick the simplest setup that genuinely solves your problem, and add AI only where it saves time.
 groupsTitle: Our stack
 groups:
-  - { title: Web, items: [Nuxt, Nuxt Studio, Headless WordPress, WordPress, WooCommerce, LMS] }
-  - { title: Marketing, items: [Technical SEO, Google Ads, Meta Ads, Analytics, Content] }
-  - { title: AI & automation, items: [n8n, LLM chatbots, WhatsApp, CRM integrations, AI content] }
+  - { title: CMS, items: [WordPress, Headless WordPress, Nuxt, Nuxt Content, WooCommerce] }
+  - { title: AI & MCP, items: [MCP servers, LLM integration, AI chat, n8n, CRM integrations] }
+  - { title: Web apps, items: [Dashboards, Portals, REST APIs, React, Strapi] }

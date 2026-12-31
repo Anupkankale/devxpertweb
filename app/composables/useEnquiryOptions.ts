@@ -1,10 +1,10 @@
-/** Choices offered by the contact form: the audiences we serve and the parts of the system. */
+/** Choices offered by the contact form: the type of business and the services. */
 export function useEnquiryOptions() {
   return useAsyncData('enquiry-options', async () => {
     const pillars = await queryCollection('pillars').order('order', 'ASC').all()
     return {
-      industries: ['Education / coaching', 'Retail / e-commerce', 'Other'],
-      topics: ['The full system (all three)', ...pillars.map(p => p.title), 'Something else'],
+      industries: ['Professional services', 'Retail / e-commerce', 'Education', 'Manufacturing', 'Other'],
+      topics: [...pillars.map(p => p.title), 'All three together', 'SEO & marketing support', 'Something else'],
     }
   })
 }

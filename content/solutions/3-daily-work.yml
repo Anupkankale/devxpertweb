@@ -1,0 +1,11 @@
+order: 3
+label: Your daily work
+title: An app for the job you repeat.
+body: For teams running important work on spreadsheets and messages.
+offers:
+  - title: Internal web app
+    body: One place for the task, with the right access for each person.
+    chain: [Spreadsheet, React app, Dashboard]
+  - title: Customer portal
+    body: Let customers check, book or update things on their own.
+    chain: [Login, Request, Status]

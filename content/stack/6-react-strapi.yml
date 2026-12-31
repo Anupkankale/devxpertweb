@@ -1,0 +1,5 @@
+order: 6
+title: React + Strapi
+body: For projects that need a custom React front end with its own content API, we use Strapi as the CMS behind it.
+skills: [React, Strapi, Content APIs]
+icon: blocks

@@ -26,5 +26,6 @@ const items = computed(() => data.value?.[1] ?? [])
         </div>
       </article>
     </div>
+    <p v-if="head?.note" class="m-0 mt-6 max-w-[70ch] text-[15px] text-muted">{{ head.note }}</p>
   </UiSectionShell>
 </template>

@@ -33,7 +33,7 @@ content/                 # all site copy, one file per item
   site.yml               # SEO meta, hero, footer
   sections/*.yml         # eyebrow / title / lead for each section
   contributions/*.yml    # "Giving back" cards
-  pillars/*.yml          # Build / Fill / Automate cards
+  pillars/*.yml          # Build / Connect / Run cards
   solutions/*.yml        # "Who it's for" cards and their offers
   stack/*.yml            # detailed services on /what-we-do
   projects/*.yml         # "Our work" cards

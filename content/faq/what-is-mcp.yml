@@ -1,0 +1,4 @@
+order: 3
+question: What is an MCP server?
+answer: >-
+  MCP (Model Context Protocol) is an open standard for connecting AI assistants to other systems. An MCP server is the bridge: it gives an assistant controlled access to things like your content, CRM or database, so it can work with your real information. We write MCP servers to fit the tools you already use.

@@ -1,0 +1,4 @@
+order: 2
+question: Which CMS should I choose?
+answer: >-
+  WordPress suits most businesses because it is familiar and flexible. Headless WordPress suits sites that need a faster or custom front end. Nuxt Content suits smaller, content-led sites that need less upkeep. We recommend one after looking at who will edit the site and what it has to do.

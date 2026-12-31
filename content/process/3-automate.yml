@@ -1,6 +1,6 @@
 order: 3
 label: Automate
-title: Add AI where it pays
-body: Chatbots, content pipelines and automations, only where they save time or win customers.
-chips: [AI qualify, CRM, WhatsApp, n8n]
+title: Connect AI where it pays
+body: AI features, automations and our own MCP servers link your site to the tools you already use, only where they save time.
+chips: [MCP server, AI chat, CRM, n8n]
 icon: ai

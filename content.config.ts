@@ -68,7 +68,7 @@ export default defineContentConfig({
       }),
     }),
 
-    // Build / Fill / Automate: the three parts of the system
+    // Build / Connect / Run: the three parts of the system
     pillars: defineCollection({
       type: 'data',
       source: 'pillars/*.yml',
@@ -87,7 +87,7 @@ export default defineContentConfig({
       }),
     }),
 
-    // Who it's for: one card per audience
+    // Who it's for: one card per business need
     solutions: defineCollection({
       type: 'data',
       source: 'solutions/*.yml',

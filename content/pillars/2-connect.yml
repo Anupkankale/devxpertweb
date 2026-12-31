@@ -1,0 +1,15 @@
+order: 2
+step: 02 · Connect
+flowLabel: Connect
+flowSub: AI + MCP
+title: AI & MCP
+tagline: AI that works with your real tools.
+body: We build AI into your website and write our own MCP servers, the bridge that lets AI assistants read and use your content, data and tools.
+items:
+  - AI chat on your own content
+  - Custom MCP servers
+  - AI connected to your CMS & CRM
+  - Lead follow-up automation
+  - Content workflows (n8n)
+needs: '**Start here** if AI can''t see your data, or your team copies it by hand.'
+art: ai
