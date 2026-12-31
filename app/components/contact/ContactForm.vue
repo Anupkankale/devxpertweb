@@ -1,5 +1,9 @@
 <script setup lang="ts">
-const props = defineProps<{ industries: string[], topics: string[], email: string }>()
+const props = defineProps<{ industries: string[], topics: string[], email: string, phone: string }>()
+
+// Off: the form writes the message and opens WhatsApp or the visitor's email app.
+// On: it posts to server/api/enquiry.post.ts, which emails the lead.
+const { leadBackend } = useRuntimeConfig().public
 
 const form = reactive({ name: '', email: '', industry: props.industries[0] ?? '', topic: props.topics[0] ?? '', message: '', phone: '', callTime: '', botcheck: false })
 const callTimes = ['Any time', 'Morning', 'Afternoon', 'Evening']
@@ -17,13 +21,34 @@ const touched = ref(false)
 
 const errors = computed(() => ({
   name: !form.name.trim() ? 'Please tell us your name.' : '',
-  email: !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email) ? 'Please enter a valid email address.' : '',
-  phone: isCall.value && form.phone.replace(/\D/g, '').length < 7 ? 'Please add a number we can call.' : '',
+  email: leadBackend && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email) ? 'Please enter a valid email address.' : '',
+  phone: leadBackend && isCall.value && form.phone.replace(/\D/g, '').length < 7 ? 'Please add a number we can call.' : '',
   message: form.message.trim().length < 10 ? 'A sentence or two helps us prepare (10+ characters).' : '',
 }))
 const valid = computed(() => !Object.values(errors.value).some(Boolean))
 
+const summary = computed(() => [
+  isCall.value ? 'Hi DevXpert Labs, I\'d like to book a discovery call.' : 'Hi DevXpert Labs, I have an enquiry.',
+  '',
+  `Name: ${form.name.trim()}`,
+  `Business: ${form.industry}`,
+  isCall.value ? `Best time to call: ${form.callTime || callTimes[0]}` : `Needs: ${form.topic}`,
+  '',
+  form.message.trim(),
+].join('\n'))
+const whatsappHref = computed(() => `https://wa.me/${props.phone.replace(/\D/g, '')}?text=${encodeURIComponent(summary.value)}`)
+const emailHref = computed(() => `mailto:${props.email}?subject=${encodeURIComponent(`${isCall.value ? 'Discovery call' : 'Enquiry'}: ${form.name.trim()}`)}&body=${encodeURIComponent(summary.value.replace(/\n/g, '\r\n'))}`)
+
+function openApp(via: 'whatsapp' | 'email') {
+  touched.value = true
+  if (!valid.value) return
+  if (via === 'whatsapp') window.open(whatsappHref.value, '_blank', 'noopener')
+  else window.location.href = emailHref.value
+  status.value = 'sent'
+}
+
 async function submit() {
+  if (!leadBackend) return openApp('whatsapp')
   touched.value = true
   if (!valid.value || status.value === 'sending') return
 
@@ -44,7 +69,18 @@ const label = 'grid content-start gap-1.5 font-mono text-[13px] font-medium trac
 
 <template>
   <div data-reveal="card">
-    <div v-if="status === 'sent'" class="rounded-2xl border border-line bg-panel px-6 py-12 text-center" role="status">
+    <div v-if="status === 'sent' && !leadBackend" class="rounded-2xl border border-line bg-panel px-6 py-12 text-center" role="status">
+      <p class="m-0 font-display text-[1.5rem] font-semibold">One last step: press send.</p>
+      <p class="mx-auto mt-2 max-w-[44ch] text-muted">Your message is written and ready in the app that just opened. We only get it once you send it there.</p>
+      <p class="m-0 mt-6 text-[15px] text-muted">Nothing opened? Try again:</p>
+      <div class="mt-3 flex flex-wrap justify-center gap-3">
+        <UiBaseButton :href="whatsappHref" variant="ghost"><UiAppIcon name="whatsapp" class="size-4 text-active" /> WhatsApp</UiBaseButton>
+        <UiBaseButton :href="emailHref" variant="ghost"><UiAppIcon name="mail" class="size-4 text-wp-soft" /> Email</UiBaseButton>
+      </div>
+      <button type="button" class="mt-5 cursor-pointer text-sm text-wp-soft underline underline-offset-4" @click="status = 'idle'">Edit my message</button>
+    </div>
+
+    <div v-else-if="status === 'sent'" class="rounded-2xl border border-line bg-panel px-6 py-12 text-center" role="status">
       <div class="mx-auto grid size-14 place-items-center rounded-2xl bg-active/15 text-active">
         <UiAppIcon name="check" class="size-6" />
       </div>
@@ -67,7 +103,7 @@ const label = 'grid content-start gap-1.5 font-mono text-[13px] font-medium trac
         >
         <span id="cf-name-err" class="font-body text-[13px] tracking-normal text-danger empty:hidden">{{ touched ? errors.name : '' }}</span>
       </label>
-      <label :class="label">Work email
+      <label v-if="leadBackend" :class="label">Work email
         <input
           v-model="form.email"
           name="email"
@@ -85,13 +121,13 @@ const label = 'grid content-start gap-1.5 font-mono text-[13px] font-medium trac
           <option v-for="o in industries" :key="o">{{ o }}</option>
         </select>
       </label>
-      <label :class="label">What do you need?
+      <label :class="[label, { 'col-span-full': !leadBackend && !isCall }]">What do you need?
         <select v-model="form.topic" name="topic" :class="field" class="border-line">
           <option v-for="o in topics" :key="o">{{ o }}</option>
         </select>
       </label>
       <template v-if="isCall">
-        <label :class="label">Phone or WhatsApp
+        <label v-if="leadBackend" :class="label">Phone or WhatsApp
           <input
             v-model="form.phone"
             name="phone"
@@ -131,12 +167,15 @@ const label = 'grid content-start gap-1.5 font-mono text-[13px] font-medium trac
         type="submit"
         class="btn-glow col-span-full inline-flex min-h-[46px] cursor-pointer items-center justify-center rounded-[10px] border px-5 font-display text-base font-semibold transition-colors disabled:cursor-wait disabled:opacity-60"
         :disabled="status === 'sending'"
-      >{{ status === 'sending' ? 'Sending…' : isCall ? 'Request my call →' : 'Send enquiry →' }}</button>
+      >{{ status === 'sending' ? 'Sending…' : !leadBackend ? 'Send on WhatsApp →' : isCall ? 'Request my call →' : 'Send enquiry →' }}</button>
       <p v-if="status === 'error'" class="col-span-full m-0 text-center text-sm text-danger" role="alert">
         Couldn't send: {{ errorMessage }} Please email {{ email }} directly.
       </p>
       <p class="col-span-full m-0 mt-1 text-center text-[13px] text-muted">
-        Or write to <a :href="`mailto:${email}`" class="text-wp-soft underline underline-offset-4">{{ email }}</a>
+        <template v-if="!leadBackend">
+          Don't use WhatsApp? <button type="button" class="cursor-pointer text-wp-soft underline underline-offset-4" @click="openApp('email')">Send by email instead</button>
+        </template>
+        <template v-else>Or write to <a :href="`mailto:${email}`" class="text-wp-soft underline underline-offset-4">{{ email }}</a></template>
       </p>
     </form>
   </div>
