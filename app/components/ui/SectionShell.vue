@@ -17,7 +17,7 @@ withDefaults(defineProps<{
 </script>
 
 <template>
-  <section :id="id" :aria-labelledby="title && id ? `${id}-title` : undefined" class="relative z-[1] py-20 max-md:py-15">
+  <section :id="id" :aria-labelledby="title && id ? `${id}-title` : undefined" class="section">
     <div class="wrap">
       <div v-if="title && more" class="flex flex-wrap items-end justify-between gap-x-10">
         <UiSectionHeader :eyebrow="eyebrow" :title="title" :lead="lead" :align="align" :reveal="reveal" :heading-id="id ? `${id}-title` : undefined" />

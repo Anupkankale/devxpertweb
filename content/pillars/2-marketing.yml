@@ -1,0 +1,15 @@
+order: 2
+step: 02 · Fill
+flowLabel: Fill
+flowSub: Marketing
+title: Marketing
+tagline: The traffic that turns into enquiries.
+body: SEO, ads and content that bring the right people to your site, and analytics that show what is actually working.
+items:
+  - SEO & technical SEO
+  - Google & Meta ads
+  - Content & social media
+  - Landing page testing
+  - Analytics & reporting
+needs: '**Needs AI**: enquiries that wait hours for a reply go cold.'
+art: marketing

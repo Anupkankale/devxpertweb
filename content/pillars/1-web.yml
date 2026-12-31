@@ -1,0 +1,15 @@
+order: 1
+step: 01 · Build
+flowLabel: Build
+flowSub: Digital web
+title: Digital web
+tagline: The foundation everything runs on.
+body: Fast websites, landing pages, course platforms and web apps your team can update without calling a developer.
+items:
+  - Websites & landing pages
+  - Headless WordPress & Nuxt
+  - Course platforms (LMS)
+  - Online stores
+  - Custom web apps & dashboards
+needs: '**Needs marketing**: a great site with no visitors does nothing.'
+art: web

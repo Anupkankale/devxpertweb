@@ -5,10 +5,10 @@ withDefaults(defineProps<{
   href?: string
   label?: string
 }>(), {
-  title: 'Have something worth testing?',
-  lead: 'A client project, a plugin idea, or a "could we actually build this?" Bring it to the bench.',
+  title: 'Ready to build, fill and automate?',
+  lead: "Tell us about your business and what you need. We'll come back with a plan, a timeline and a fixed quote.",
   href: '/contact',
-  label: 'Start a conversation →',
+  label: 'Start a project →',
 })
 </script>
 
@@ -22,7 +22,7 @@ withDefaults(defineProps<{
         <div aria-hidden="true" class="pointer-events-none absolute -right-24 -top-24 size-72 rounded-full bg-wp/25 blur-3xl" />
         <div class="relative flex flex-wrap items-center justify-between gap-8">
           <div class="max-w-[46ch]">
-            <span class="eyebrow">Work with the lab</span>
+            <span class="eyebrow">Start a project</span>
             <h2 class="mt-3 font-display text-[clamp(1.7rem,3.2vw,2.4rem)] font-semibold leading-[1.1] tracking-[-.015em]">{{ title }}</h2>
             <p class="mt-3 text-muted">{{ lead }}</p>
           </div>

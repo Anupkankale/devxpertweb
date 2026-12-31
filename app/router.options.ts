@@ -12,17 +12,34 @@ export default <RouterConfig>{
   scrollBehavior(to, from, savedPosition) {
     if (!from.matched.length) return false
 
-    if (to.path === from.path) {
-      return to.hash ? { el: to.hash, behavior: 'smooth' } : false
-    }
-
     const nuxtApp = useNuxtApp()
     const router = useRouter()
+
+    // One scroll animation only: Lenis when it's running, otherwise the browser
+    // (reduced motion). Both honour scroll-padding-top.
+    const toHash = (hash: string) => {
+      const el = document.getElementById(decodeURIComponent(hash.slice(1)))
+      if (!el) return
+      if (nuxtApp.$lenis) {
+        nuxtApp.$lenis.resize()
+        nuxtApp.$lenis.scrollTo(el)
+      }
+      else el.scrollIntoView()
+    }
+
+    if (to.path === from.path) {
+      if (to.hash) toHash(to.hash)
+      return false
+    }
+
     return new Promise((resolve) => {
       const scroll = () => requestAnimationFrame(() => {
         if (router.currentRoute.value.fullPath !== to.fullPath) return resolve(false) // navigated again meanwhile
         if (savedPosition) resolve({ ...savedPosition, behavior: 'instant' })
-        else if (to.hash) resolve({ el: to.hash, behavior: 'smooth' })
+        else if (to.hash) {
+          toHash(to.hash)
+          resolve(false)
+        }
         else resolve({ top: 0, behavior: 'instant' })
       })
       // Same timing as Nuxt's default: once the new page has loaded and the

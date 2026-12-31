@@ -1,11 +1,10 @@
 ---
-title: Run by Anup. Powered by curiosity.
-eyebrow: About the lab
-cta:
-  href: https://anupkankale.com
-  label: More about Anup →
+title: One studio for web, marketing and AI.
+eyebrow: About the studio
 ---
 
-DevXpert Labs is the experimental workshop of Anup Kankale, a WordPress & PHP developer from Mumbai. It's the place where client deadlines and personal what-ifs get worked out with the same care.
+DevXpert Labs is a Mumbai studio that builds websites, runs the marketing that fills them, and sets up the AI that follows up every enquiry. We treat the three as one system, because that's how your customers experience them.
 
-The lab exists for one reason: to keep asking how things actually work, then build the answer. The useful experiments become plugins and tools; the rest become lessons.
+We work mainly with education businesses and growing retailers. Every project starts with how your business actually gets customers today, and ends with something your own team can run.
+
+We also build our own tools. The useful ones become plugins, and some are free for anyone to use.

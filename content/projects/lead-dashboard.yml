@@ -1,5 +1,7 @@
 order: 1
-tag: Live · WordPress.org
+tag: Live · WordPress.org · ★★★★★
+status: live
+art: dashboard
 title: Lead Dashboard for Forminator & CF7
-body: Built for a travel agency drowning in form submissions and priced out of a CRM. It turns Forminator and Contact Form 7 entries into trackable leads inside WordPress, with statuses, feedback notes and CSV export. Rated 5 stars.
+body: Turns website form entries into trackable leads with statuses, notes and CSV export. Built for a business drowning in enquiries and priced out of a CRM.
 link: { href: 'https://wordpress.org/plugins/devxpert-lead-dashboard-for-forminator/', label: View on WordPress.org, icon: download }

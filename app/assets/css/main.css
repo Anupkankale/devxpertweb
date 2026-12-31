@@ -19,6 +19,10 @@
   --color-danger: #FF7B72;
   --color-whatsapp: #25D366;
   --color-toggle-off: #2A2C34;
+  --color-line-strong: #3A3B42;
+  --color-wp-line: #4A2FA0;
+  --color-dim: #7C8494;
+  --color-unlit: #2D2F37;
 
   /* code syntax */
   --color-c-tag: #FF7B72;
@@ -54,11 +58,12 @@
 /* ---------- Base ---------- */
 @layer base {
   /* smooth anchor jumps that clear the sticky header */
-  html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
 
   body {
     @apply m-0 bg-ink text-text font-body antialiased;
     line-height: 1.65;
+    overflow-x: clip; /* decorative glows may hang off the edges */
   }
 
   a { color: inherit; text-decoration: none; }
@@ -72,11 +77,31 @@
 
 /* ---------- Shared primitives ---------- */
 @utility wrap {
-  @apply mx-auto max-w-[1120px] px-6;
+  @apply mx-auto max-w-[1200px] px-[clamp(16px,4vw,48px)];
 }
 
 @utility eyebrow {
-  @apply inline-flex items-center gap-[.6em] font-mono text-[.72rem] tracking-[.22em] uppercase text-wp-soft;
+  @apply inline-flex items-center gap-[.6em] font-mono text-[13px] font-medium leading-none tracking-[.08em] uppercase text-wp-soft;
+}
+
+/* A full-width page section: vertical rhythm + hairline divider */
+@utility section {
+  @apply relative z-[1] border-b border-line py-[clamp(80px,13vh,150px)];
+}
+
+/* Section headline */
+@utility heading {
+  @apply max-w-[18ch] font-display text-[clamp(2.1rem,4.6vw,3.75rem)] font-semibold leading-[1.04] tracking-[-.035em];
+}
+
+@utility chip {
+  @apply inline-block rounded-md border border-line bg-line-soft px-[9px] py-1.5 font-mono text-xs leading-none text-text/80;
+}
+
+/* Primary button colours + violet glow */
+@utility btn-glow {
+  @apply border-[#7c45ff] bg-wp text-white hover:bg-wp-hover;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / .12) inset, 0 10px 34px -8px rgb(94 23 235 / .8);
 }
 
 /* Elements hidden until revealed; `anim-ready` is set in <head> only when the
@@ -105,6 +130,69 @@
 [data-hero-reveal="2"] { --hero-step: 2; }
 [data-hero-reveal="3"] { --hero-step: 3; }
 [data-hero-reveal="4"] { --hero-step: 4; }
+
+/* ---------- Smooth scroll (Lenis) ---------- */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* ---------- Split-text word reveals ----------
+   <UiSplitText> renders each word as .sw > span. Words rise out of a mask when
+   their [data-reveal] ancestor is shown, or straight away inside .split-now (hero). */
+.sw {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  /* room for descenders inside the mask */
+  padding-bottom: .12em;
+  margin-bottom: -.12em;
+}
+.sw > span { display: inline-block; }
+.anim-ready [data-shown] .sw > span,
+.anim-ready .split-now .sw > span {
+  animation: word-up .95s cubic-bezier(.2, .85, .25, 1) backwards;
+  animation-delay: calc(var(--split-delay, 0ms) + var(--i, 0) * 55ms);
+}
+@keyframes word-up {
+  from { translate: 0 108%; rotate: 5deg; }
+}
+
+/* ---------- Illustrations (utils/illustrations.ts) ----------
+   Loops run on their own; pop / grow / draw play when an ancestor has [data-on]. */
+.illustration svg { display: block; width: 100%; height: 100%; }
+.illustration text { font-family: var(--font-display); }
+.illustration text.il-m { font: 500 11px var(--font-mono); letter-spacing: .06em; }
+.il-dash { stroke-dasharray: 6 6; animation: il-dash 1.6s linear infinite; }
+.il-bob { animation: il-bob 3s ease-in-out infinite; }
+.il-ring { transform-box: fill-box; transform-origin: center; animation: il-spin 6s linear infinite; }
+.il-pulse { transform-box: fill-box; transform-origin: center; animation: il-pulse 2s ease-in-out infinite; }
+.il-scan { animation: il-scan 5s ease-in-out infinite; }
+.il-pop { opacity: 0; transform: translateY(14px); transition: opacity .6s, transform .6s cubic-bezier(.2, .8, .2, 1); }
+.il-grow { transform: scaleY(0); transform-origin: bottom; transform-box: fill-box; transition: transform .9s cubic-bezier(.2, .8, .2, 1); }
+.il-draw { stroke-dasharray: 600; stroke-dashoffset: 600; transition: stroke-dashoffset 1.6s ease .3s; }
+[data-on] .il-pop { opacity: 1; transform: none; }
+[data-on] .il-grow { transform: none; }
+[data-on] .il-draw { stroke-dashoffset: 0; }
+@keyframes il-dash { to { stroke-dashoffset: -24; } }
+@keyframes il-bob { 50% { transform: translateY(-6px); } }
+@keyframes il-spin { to { transform: rotate(360deg); } }
+@keyframes il-pulse { 50% { transform: scale(1.25); opacity: .5; } }
+@keyframes il-scan {
+  0%, 100% { transform: translate(0, 0); }
+  35% { transform: translate(150px, 40px); }
+  65% { transform: translate(60px, 150px); }
+}
+
+/* ---------- Brand flourishes ---------- */
+/* faint blueprint grid that fades out toward the edges */
+@utility bg-grid {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / .035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / .035) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 75%);
+}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

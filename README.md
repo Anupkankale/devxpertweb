@@ -1,13 +1,13 @@
 # DevXpert Labs
 
-The DevXpert Labs site, built with [Nuxt 4](https://nuxt.com), [@nuxt/content](https://content.nuxt.com) and Tailwind CSS v4. It's generated as a fully static site.
+The DevXpert Labs site, built with [Nuxt 4](https://nuxt.com), [@nuxt/content](https://content.nuxt.com) and Tailwind CSS v4. Pages are prerendered; the contact form runs as a server function.
 
 ## Commands
 
 ```bash
 pnpm install       # install dependencies
 pnpm dev           # dev server at http://localhost:3000 (bound to 0.0.0.0 so Windows can reach it under WSL)
-pnpm generate      # static build -> .output/public (upload this folder to any static host)
+pnpm build         # production build (prerendered pages + the contact form endpoint)
 pnpm preview       # preview the production build
 pnpm typecheck     # vue-tsc type check
 ```
@@ -17,12 +17,12 @@ pnpm typecheck     # vue-tsc type check
 | Route | Source |
 |---|---|
 | `/` | `app/pages/index.vue`: sections listed in `app/app.config.ts` |
-| `/what-we-do` | Services (`content/stack`) and process (`content/process`) |
-| `/who-we-are` | `content/about.md`, profile, timeline, contributions |
+| `/what-we-do` | The system (`content/pillars`), detailed services (`content/stack`), process (`content/process`) and solutions (`content/solutions`) |
+| `/who-we-are` | `content/about.md`, contributions |
 | `/what-we-think` | Articles (`content/blog/*.md`) and case studies (`content/insights/*.md`) in one feed, filterable by type, plus projects and contributions |
 | `/what-we-think/<slug>` | One article or case study, with table of contents and newer/older links |
 | `/what-we-think/rss.xml` | RSS feed of articles and case studies |
-| `/contact` | Contact form (Web3Forms) and direct contact options |
+| `/contact` | Contact form (Nodemailer) and direct contact options |
 
 Each inner page's hero and SEO copy lives in `content/pages/<name>.yml`.
 
@@ -30,12 +30,13 @@ Each inner page's hero and SEO copy lives in `content/pages/<name>.yml`.
 
 ```
 content/                 # all site copy, one file per item
-  site.yml               # SEO meta, hero, plugin-card header, footer
+  site.yml               # SEO meta, hero, footer
   sections/*.yml         # eyebrow / title / lead for each section
   contributions/*.yml    # "Giving back" cards
-  stack/*.yml            # "What the lab tinkers with" blocks
-  projects/*.yml         # "Projects & experiments" cards
-  timeline/*.yml         # "Why the lab exists" timeline
+  pillars/*.yml          # Build / Fill / Automate cards
+  solutions/*.yml        # "Who it's for" cards and their offers
+  stack/*.yml            # detailed services on /what-we-do
+  projects/*.yml         # "Our work" cards
   contacts/*.yml         # contact tiles
   tracker/*.yml          # private tracker projects + seed tasks
   faq/*.yml              # FAQ entries (also emitted as FAQPage structured data)
@@ -43,21 +44,22 @@ content/                 # all site copy, one file per item
   pages/*.yml            # hero + SEO title/description for each inner page
   blog/*.md              # articles (served under /what-we-think/<slug>)
   insights/*.md          # case studies (also under /what-we-think/<slug>; keep file names unique across both folders)
-  process/*.yml          # "How the lab works" steps
+  process/*.yml          # "How we work" steps (illustrations: processScenes, by order)
 content.config.ts        # schema for every collection above
 app/
   app.config.ts          # brand, nav links, and which sections render (in order)
   pages/index.vue        # renders the sections listed in app.config.ts
-  layouts/default.vue    # particles + header + footer
+  layouts/default.vue    # header + footer
   components/
     ui/                  # reusable primitives: SectionShell, SectionHeader, BaseButton, BaseCard, Pill, IconLink, AppIcon
-    layout/              # AppHeader, AppFooter, BrandMark, ParticleCanvas
+    layout/              # AppHeader, AppFooter, BrandMark
     sections/            # one component per home-page section
     hero/, tracker/      # section-specific pieces
   composables/           # SEO/schema, content helpers, tracker state
   plugins/reveal.client.ts # scroll reveals (IntersectionObserver + CSS)
   router.options.ts      # scroll restoration rules
-  utils/                 # icon map, particle engine, text helpers
+  lib/smoke.ts           # WebGL smoke behind the home hero
+  utils/                 # icon map, illustrations (SVG), text helpers
   error.vue              # branded 404 / error page (noindex)
 server/routes/           # build-time generated robots.txt, sitemap.xml, llms.txt
 public/                  # favicons, web manifest, social share image
@@ -80,19 +82,19 @@ draft: true
 Write the post in Markdown. `##` headings build the table of contents.
 ```
 
-Entries with `draft: true` show up in `pnpm dev` with a "Draft" badge but are left out of `pnpm generate`: no page, no sitemap entry, no RSS item. Set `draft: false` to publish. Case studies work the same way in `content/insights/`, with extra `kind`, `client`, `services`, `outcome` and `link` fields. Both appear together on `/what-we-think` and in the home page's "What we think" section.
+Entries with `draft: true` show up in `pnpm dev` with a "Draft" badge but are left out of `pnpm build`: no page, no sitemap entry, no RSS item. Set `draft: false` to publish. Case studies work the same way in `content/insights/`, with extra `kind`, `client`, `services`, `outcome` and `link` fields. Both appear together on `/what-we-think` and in the home page's "What we think" section.
 
 The three starter articles and the case study were drafted from facts already on the site. Review and personalise them before publishing.
 
 ## Contact form
 
-The form posts to [Web3Forms](https://web3forms.com) (free, no backend):
+The form posts to `server/api/enquiry.post.ts`, which emails the lead with [Nodemailer](https://nodemailer.com) through Gmail. Replying to the email answers the lead.
 
-1. Create an access key at web3forms.com using the email address that should receive messages.
-2. Copy `.env.example` to `.env` and set `NUXT_PUBLIC_WEB3FORMS_KEY=...`.
-3. Rebuild. The key is public by design, since Web3Forms keys are meant to be used from the browser.
+1. On the Gmail account that sends the mail, turn on 2-Step Verification and create an [app password](https://myaccount.google.com/apppasswords).
+2. Locally, copy `.env.example` to `.env` and fill in `NUXT_SMTP_USER` and `NUXT_SMTP_PASS`.
+3. On Vercel, add the same two variables under Settings → Environment Variables, then redeploy.
 
-Without a key, the form still works: it opens the visitor's email app with the message prefilled.
+Leads go to `devxpertlabs@gmail.com`; set `NUXT_LEAD_EMAIL` to change that. The endpoint needs a server, so deploy with `nuxt build` (see `vercel.json`), not a static export.
 
 ## Common changes
 
@@ -103,10 +105,10 @@ order: 4
 tag: Experiment · WordPress Plugin
 title: My Project
 body: One or two sentences about it.
-link: { href: 'https://github.com/...', label: View on GitHub, icon: github }
+demo: true
 ```
 
-The same pattern works for contributions, stack blocks, timeline steps, contact tiles and tracker projects. `order` controls the position.
+The same pattern works for contributions, stack blocks, contact tiles and tracker projects. `order` controls the position.
 
 **Add a page to the navigation**: edit `nav.items` in `app/app.config.ts` (the header, mobile menu and footer all read from it), and add the route to `STATIC_PAGES` in `server/routes/sitemap.xml.ts`.
 
@@ -128,12 +130,12 @@ The same pattern works for contributions, stack blocks, timeline steps, contact 
 Everything is generated from `content/`, so updating a YAML file updates the page, the structured data and `llms.txt` together.
 
 - **Meta**: title, description, canonical, robots, Open Graph and Twitter card tags are set in `app/app.vue` from `content/site.yml`.
-- **Structured data**: `app/composables/useStructuredData.ts` emits one linked JSON-LD `@graph`: Organization + ProfessionalService, Person, WebSite, WebPage, an ItemList of projects and a FAQPage. Validate with the [Rich Results Test](https://search.google.com/test/rich-results) after deploying.
+- **Structured data**: `app/composables/useStructuredData.ts` emits one linked JSON-LD `@graph`: Organization + ProfessionalService, WebSite, WebPage, an ItemList of projects and a FAQPage. Validate with the [Rich Results Test](https://search.google.com/test/rich-results) after deploying.
 - **Answer engines**: the visible FAQ section gives direct, quotable answers, and `/llms.txt` is a plain-text summary for AI crawlers. `robots.txt` allows all crawlers, including AI bots.
 - **Per-page SEO**: every page calls `usePageSeo()` (in `app/composables/usePageSeo.ts`) for its title, description, WebPage type, breadcrumbs and extra JSON-LD. Posts get `BlogPosting` and case studies get `Article`.
 - **Crawling**: `/robots.txt`, `/sitemap.xml` (static pages plus every published article and case study) and `/what-we-think/rss.xml` are generated at build time.
 - **Site URL**: `runtimeConfig.public.siteUrl` in `nuxt.config.ts` (override with `NUXT_PUBLIC_SITE_URL`).
-- **Staging**: build with `NUXT_PUBLIC_INDEXABLE=false pnpm generate` to emit `noindex` and a disallow-all `robots.txt`.
+- **Staging**: build with `NUXT_PUBLIC_INDEXABLE=false pnpm build` to emit `noindex` and a disallow-all `robots.txt`.
 - **Icons**: `public/favicon.svg` is the source. `favicon.ico`, the PNG icons, `apple-touch-icon.png` and `og-image.png` (1200×630) were rendered from it. Regenerate them if the brand changes.
 
 After launch, submit `https://www.devxpertlabs.com/sitemap.xml` in Google Search Console and Bing Webmaster Tools. The site is served on `www` (Vercel redirects the bare domain there), so `siteUrl` uses `www` too.

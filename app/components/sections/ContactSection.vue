@@ -1,38 +1,35 @@
 <script setup lang="ts">
-const { data } = await useAsyncData('contact', () => Promise.all([
-  queryCollection('sections').where('stem', '=', 'sections/contact').first(),
-  queryCollection('contacts').order('order', 'ASC').all(),
-]))
-const head = computed(() => data.value?.[0])
-const items = computed(() => data.value?.[1] ?? [])
-
-const isExternal = (href: string) => /^https?:\/\//.test(href)
+const [{ data: head }, { data: site }, { data: options }] = await Promise.all([
+  useAsyncData('contact', () => queryCollection('sections').where('stem', '=', 'sections/contact').first()),
+  useSite(),
+  useEnquiryOptions(),
+])
 </script>
 
 <template>
-  <UiSectionShell id="contact" :eyebrow="head?.eyebrow" :title="head?.title" :lead="head?.lead" align="center">
-    <div class="grid grid-cols-[repeat(auto-fit,minmax(116px,1fr))] gap-3.5">
-      <a
-        v-for="item in items"
-        :key="item.id"
-        :href="item.href"
-        :target="isExternal(item.href) ? '_blank' : undefined"
-        :rel="isExternal(item.href) ? 'noopener' : undefined"
-        :aria-label="item.label"
-        :title="item.label"
-        class="group flex flex-col items-center gap-3 rounded-[14px] border border-line bg-panel px-3.5 py-6 text-center transition-[border-color,background-color,translate] duration-200 hover:-translate-y-[3px] hover:border-wp hover:bg-panel-hover"
-        data-reveal="contact"
-      >
-        <span
-          class="grid size-11 place-items-center rounded-xl transition-colors duration-200"
-          :class="item.variant === 'whatsapp'
-            ? 'bg-whatsapp/14 text-whatsapp group-hover:bg-whatsapp group-hover:text-ink'
-            : 'bg-wp/12 text-wp-soft group-hover:bg-wp group-hover:text-white'"
-        >
-          <UiAppIcon :name="item.icon" class="size-[21px]" />
-        </span>
-        <span class="font-mono text-[.7rem] uppercase tracking-[.1em] text-muted transition-colors duration-200 group-hover:text-text">{{ item.label }}</span>
-      </a>
+  <section id="contact" class="section final border-b-0 relative isolate overflow-hidden text-center" aria-labelledby="contact-title">
+    <div class="wrap">
+      <div data-reveal="head">
+        <span class="eyebrow mb-[18px]">{{ head?.eyebrow }}</span>
+        <h2 id="contact-title" class="mx-auto mb-[18px] max-w-[15ch] font-display text-[clamp(2.6rem,7vw,6rem)] font-semibold leading-[.98] tracking-[-.035em]">{{ head?.title }}</h2>
+        <p class="mx-auto mb-9 max-w-[600px] text-[17px] text-muted">{{ head?.lead }}</p>
+      </div>
+      <ContactForm v-if="site && options" v-bind="options" :email="site.organization.email" class="mx-auto max-w-[640px] text-left" />
     </div>
-  </UiSectionShell>
+  </section>
 </template>
+
+<style scoped>
+.final::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  bottom: -55%;
+  width: min(1100px, 140vw);
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(94 23 235 / .35), transparent 70%);
+}
+</style>

@@ -1,3 +1,5 @@
-eyebrow: How the lab works
+eyebrow: How we work
 title: One real problem at a time.
-lead: Every project, client or experiment, runs through the same four steps.
+paragraphs:
+  - 'The same problems keep coming back to businesses: **too many form submissions, too little time, tools that cost more than they save.** Most software answers them by piling on complexity.'
+  - 'DevXpert Labs works the other way: understand one problem properly, build the smallest thing that solves it, then add AI only where it saves time or wins customers.'
