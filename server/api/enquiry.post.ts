@@ -4,7 +4,7 @@ import nodemailer from 'nodemailer'
  * Contact form → email, sent with Nodemailer over SMTP (Gmail by default).
  * Credentials come from NUXT_SMTP_USER / NUXT_SMTP_PASS and never reach the browser.
  */
-const LIMITS = { name: 100, email: 200, industry: 80, topic: 80, message: 5000 }
+const LIMITS = { name: 100, email: 200, industry: 80, topic: 80, phone: 30, callTime: 20, message: 5000 }
 const EMAIL = /^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]+$/
 
 // Best-effort throttle: per server instance, so it slows bursts rather than guaranteeing a cap.
@@ -75,6 +75,7 @@ export default defineEventHandler(async (event) => {
         `Email: ${email}`,
         `Business: ${line('industry') || 'Not given'}`,
         `Needs: ${line('topic') || 'Not given'}`,
+        ...(line('phone') ? [`Phone: ${line('phone')}`, `Best time to call: ${line('callTime') || 'Any time'}`] : []),
         '',
         message,
         '',

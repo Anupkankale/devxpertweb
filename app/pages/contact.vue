@@ -25,7 +25,7 @@ const isExternal = (href: string) => /^https?:\/\//.test(href)
 
       <section class="relative z-[1] py-20 max-md:py-14" aria-label="Contact options">
         <div class="wrap grid grid-cols-[1.5fr_1fr] items-start gap-8 max-md:grid-cols-1">
-          <ContactForm v-if="options" v-bind="options" :email="site.organization.email" />
+          <ContactForm v-if="options" id="enquiry" class="scroll-mt-8" v-bind="options" :email="site.organization.email" :phone="site.organization.telephone" />
 
           <aside class="flex flex-col gap-5" aria-label="Other ways to reach the studio">
             <div class="rounded-2xl border border-line bg-panel p-7" data-reveal="card">

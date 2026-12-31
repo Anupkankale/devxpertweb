@@ -14,7 +14,7 @@ const [{ data: head }, { data: site }, { data: options }] = await Promise.all([
         <h2 id="contact-title" class="mx-auto mb-[18px] max-w-[15ch] font-display text-[clamp(2.6rem,7vw,6rem)] font-semibold leading-[.98] tracking-[-.035em]">{{ head?.title }}</h2>
         <p class="mx-auto mb-9 max-w-[600px] text-[17px] text-muted">{{ head?.lead }}</p>
       </div>
-      <ContactForm v-if="site && options" v-bind="options" :email="site.organization.email" class="mx-auto max-w-[640px] text-left" />
+      <ContactForm v-if="site && options" v-bind="options" :email="site.organization.email" :phone="site.organization.telephone" class="mx-auto max-w-[640px] text-left" />
     </div>
   </section>
 </template>

@@ -1,0 +1,12 @@
+eyebrow: Discovery call
+title: Got a business problem? Let's talk it through.
+lead: You don't need a brief or a feature list. Tell us what's slowing you down, and we'll work out the next step together.
+steps:
+  - title: We talk
+    body: You explain the problem and how the work gets done today.
+  - title: We explore
+    body: We ask questions, look at the tools you use and find what causes it.
+  - title: We suggest a solution
+    body: You get a clear suggestion for what to build, connect or leave as it is.
+cta: { label: 'Book a discovery call →', href: '/contact?topic=call#enquiry' }
+whatsapp: Hi DevXpert Labs, I'd like to book a discovery call about a business problem.

@@ -88,11 +88,13 @@ The three starter articles and the case study were drafted from facts already on
 
 ## Contact form
 
-The form posts to `server/api/enquiry.post.ts`, which emails the lead with [Nodemailer](https://nodemailer.com) through Gmail. Replying to the email answers the lead.
+By default the form needs no backend: it writes the message and opens WhatsApp (or the visitor's email app), and they press send.
+
+To have the server email leads instead, set `NUXT_PUBLIC_LEAD_BACKEND=true` along with the steps below. The form then posts to `server/api/enquiry.post.ts`, which sends through Gmail with [Nodemailer](https://nodemailer.com). Replying to the email answers the lead.
 
 1. On the Gmail account that sends the mail, turn on 2-Step Verification and create an [app password](https://myaccount.google.com/apppasswords).
 2. Locally, copy `.env.example` to `.env` and fill in `NUXT_SMTP_USER` and `NUXT_SMTP_PASS`.
-3. On Vercel, add the same two variables under Settings → Environment Variables, then redeploy.
+3. On Vercel, add all three variables under Settings → Environment Variables, then redeploy.
 
 Leads go to `devxpertlabs@gmail.com`; set `NUXT_LEAD_EMAIL` to change that. The endpoint needs a server, so deploy with `nuxt build` (see `vercel.json`), not a static export.
 

@@ -33,6 +33,7 @@ usePageSeo(() => page.value && {
 
       <SectionsSystemSection :header="false" />
       <SectionsStackSection />
+      <SectionsDiscoverySection />
       <SectionsHowSection />
       <SectionsSolutionsSection />
 

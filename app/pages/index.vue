@@ -4,6 +4,7 @@ import type { SectionName } from '~/app.config'
 import {
   SectionsAboutSection,
   SectionsContactSection,
+  SectionsDiscoverySection,
   SectionsFaqSection,
   SectionsGivingSection,
   SectionsHeroSection,
@@ -27,6 +28,7 @@ const registry: Record<SectionName, { component: Component, props?: Record<strin
   statement: { component: SectionsStatementSection },
   system: { component: SectionsSystemSection },
   solutions: { component: SectionsSolutionsSection },
+  discovery: { component: SectionsDiscoverySection },
   how: { component: SectionsHowSection },
   studio: { component: SectionsStudioSection },
   stats: { component: SectionsStatsSection },

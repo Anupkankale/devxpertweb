@@ -62,6 +62,10 @@ export default defineContentConfig({
         lead: z.string().optional(),
         note: z.string().optional(),
         paragraphs: z.array(z.string()).optional(),
+        /** sections/discovery.yml: the steps, button and prefilled WhatsApp message */
+        steps: z.array(z.object({ title: z.string(), body: z.string() })).optional(),
+        cta: z.object({ label: z.string(), href: z.string() }).optional(),
+        whatsapp: z.string().optional(),
         /** labelled chip lists, e.g. the stack in sections/studio.yml */
         groupsTitle: z.string().optional(),
         groups: z.array(z.object({ title: z.string(), items: z.array(z.string()) })).optional(),

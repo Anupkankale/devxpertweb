@@ -11,11 +11,13 @@ export default defineNuxtConfig({
   css: ['~/assets/css/main.css'],
 
   runtimeConfig: {
-    // Server only: how contact-form leads are emailed (server/api/enquiry.post.ts).
+    // Server only, used when public.leadBackend is on: how contact-form leads are emailed (server/api/enquiry.post.ts).
     // Set NUXT_SMTP_USER and NUXT_SMTP_PASS (a Gmail app password) in the environment.
     smtp: { host: 'smtp.gmail.com', port: 465, user: '', pass: '' },
     leadEmail: 'devxpertlabs@gmail.com',
     public: {
+      // Contact form: false opens WhatsApp or email; true sends through server/api/enquiry.post.ts
+      leadBackend: false,
       // Override per environment, e.g. NUXT_PUBLIC_SITE_URL=https://staging.devxpertlabs.com
       siteUrl: 'https://www.devxpertlabs.com',
       // Set NUXT_PUBLIC_INDEXABLE=false on staging/preview builds to noindex them.
