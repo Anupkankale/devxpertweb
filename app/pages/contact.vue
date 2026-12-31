@@ -1,14 +1,10 @@
 <script setup lang="ts">
-const [{ data: page }, { data: site }, { data: lists }] = await Promise.all([
+const [{ data: page }, { data: site }, { data: contacts }, { data: options }] = await Promise.all([
   usePageContent('contact'),
   useSite(),
-  useAsyncData('contact-page', () => Promise.all([
-    queryCollection('contacts').order('order', 'ASC').all(),
-    queryCollection('stack').order('order', 'ASC').all(),
-  ])),
+  useAsyncData('contact-page', () => queryCollection('contacts').order('order', 'ASC').all()),
+  useEnquiryOptions(),
 ])
-const contacts = computed(() => lists.value?.[0] ?? [])
-const topics = computed(() => [...(lists.value?.[1] ?? []).map(s => s.title), 'Something else'])
 const ids = useSchemaIds()
 
 usePageSeo(() => page.value && {
@@ -27,11 +23,11 @@ const isExternal = (href: string) => /^https?:\/\//.test(href)
     <template v-if="page && site">
       <UiPageHero v-bind="page" :crumbs="[{ label: 'Contact', to: '/contact' }]" />
 
-      <section class="relative z-[1] pb-20" aria-label="Contact options">
+      <section class="relative z-[1] py-20 max-md:py-14" aria-label="Contact options">
         <div class="wrap grid grid-cols-[1.5fr_1fr] items-start gap-8 max-md:grid-cols-1">
-          <ContactForm :topics="topics" :email="site.organization.email" />
+          <ContactForm v-if="options" v-bind="options" :email="site.organization.email" />
 
-          <aside class="flex flex-col gap-5" aria-label="Other ways to reach the lab">
+          <aside class="flex flex-col gap-5" aria-label="Other ways to reach the studio">
             <div class="rounded-2xl border border-line bg-panel p-7" data-reveal="card">
               <h2 class="eyebrow mb-5">Direct lines</h2>
               <ul class="m-0 list-none space-y-2 p-0">

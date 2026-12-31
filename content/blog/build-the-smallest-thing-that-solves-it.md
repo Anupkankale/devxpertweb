@@ -1,13 +1,13 @@
 ---
 title: Build the smallest thing that genuinely solves the problem
-description: Most tools answer real-world problems by piling on complexity. The lab's approach is the opposite. Here's the thinking behind it.
+description: Most tools answer real-world problems by piling on complexity. Our approach is the opposite. Here's the thinking behind it.
 date: 2026-09-29
 tags: [Process, Product thinking]
 draft: false
 ---
 
 
-Five years studying Computer Science, a bachelor's then a master's, followed by four years of corporate job experience. Somewhere in there, a pattern became hard to ignore.
+Work on enough business websites and a pattern becomes hard to ignore.
 
 **The same real-world problems keep coming back, and most tools answer them by piling on complexity instead of removing it.**
 
@@ -21,6 +21,6 @@ DevXpert Labs exists as a response to that. The approach has three steps:
 
 ## Why smaller wins
 
-A smaller tool is easier to learn, cheaper to run, and less likely to break when WordPress, PHP or a plugin updates. It's also easier to give away, which is why several of the lab's builds end up as free plugins.
+A smaller tool is easier to learn, cheaper to run, and less likely to break when WordPress, PHP or a plugin updates. It's also easier to give away, which is why several of our builds end up as free plugins.
 
 The useful experiments become plugins and tools. The rest become lessons. Either way, something ships.

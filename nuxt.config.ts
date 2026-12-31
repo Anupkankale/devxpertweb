@@ -1,6 +1,6 @@
 import tailwindcss from '@tailwindcss/vite'
 
-const GOOGLE_FONTS = 'https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap'
+const GOOGLE_FONTS = 'https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap'
 
 export default defineNuxtConfig({
   compatibilityDate: '2026-09-01',
@@ -11,13 +11,15 @@ export default defineNuxtConfig({
   css: ['~/assets/css/main.css'],
 
   runtimeConfig: {
+    // Server only: how contact-form leads are emailed (server/api/enquiry.post.ts).
+    // Set NUXT_SMTP_USER and NUXT_SMTP_PASS (a Gmail app password) in the environment.
+    smtp: { host: 'smtp.gmail.com', port: 465, user: '', pass: '' },
+    leadEmail: 'devxpertlabs@gmail.com',
     public: {
       // Override per environment, e.g. NUXT_PUBLIC_SITE_URL=https://staging.devxpertlabs.com
       siteUrl: 'https://www.devxpertlabs.com',
       // Set NUXT_PUBLIC_INDEXABLE=false on staging/preview builds to noindex them.
       indexable: true,
-      // Web3Forms access key for the contact form (public by design). Set NUXT_PUBLIC_WEB3FORMS_KEY.
-      web3formsKey: '',
     },
   },
 

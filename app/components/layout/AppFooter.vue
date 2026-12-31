@@ -14,7 +14,7 @@ function openTracker() {
 </script>
 
 <template>
-  <footer class="relative z-[1] mt-5 border-t border-line-soft">
+  <footer class="relative z-[1] border-t border-line">
     <div class="wrap grid grid-cols-[1.6fr_1fr_1fr] gap-10 py-14 max-md:grid-cols-2 max-[520px]:grid-cols-1">
       <div class="max-md:col-span-2 max-[520px]:col-span-1">
         <LayoutBrandMark class="text-[.95rem]" />
@@ -28,6 +28,8 @@ function openTracker() {
         <h2 class="eyebrow mb-4">Explore</h2>
         <ul class="m-0 list-none space-y-2.5 p-0 text-[.92rem]">
           <li v-for="item in nav.items" :key="item.to"><NuxtLink :to="item.to" class="text-muted transition-colors hover:text-text">{{ item.label }}</NuxtLink></li>
+          <li><NuxtLink to="/#work" class="text-muted transition-colors hover:text-text">Our work</NuxtLink></li>
+          <li><NuxtLink to="/#faq" class="text-muted transition-colors hover:text-text">FAQ</NuxtLink></li>
           <li><NuxtLink :to="nav.cta.to" class="text-muted transition-colors hover:text-text">Contact</NuxtLink></li>
           <li><a href="/what-we-think/rss.xml" class="inline-flex items-center gap-1.5 text-muted transition-colors hover:text-text"><UiAppIcon name="rss" class="size-3.5" /> RSS feed</a></li>
         </ul>

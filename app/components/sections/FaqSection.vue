@@ -8,24 +8,18 @@ const items = computed(() => data.value?.[1] ?? [])
 </script>
 
 <template>
-  <UiSectionShell id="faq" :eyebrow="head?.eyebrow" :title="head?.title" :lead="head?.lead">
-    <div class="grid max-w-[860px] gap-3">
-      <details
-        v-for="(item, i) in items"
-        :key="item.id"
-        class="group rounded-[14px] border border-line bg-panel transition-colors duration-200 open:border-wp/60 hover:border-wp"
-        :open="i === 0"
-        data-reveal="faq"
-      >
-        <summary class="flex cursor-pointer list-none items-center justify-between gap-6 px-[26px] py-5 [&::-webkit-details-marker]:hidden">
-          <h3 class="m-0 font-display text-[1.1rem] font-medium">{{ item.question }}</h3>
-          <span
-            aria-hidden="true"
-            class="grid size-7 shrink-0 place-items-center rounded-lg border border-line font-mono text-wp-soft"
-          ><span class="transition-transform duration-200 group-open:rotate-45">+</span></span>
-        </summary>
-        <p class="m-0 max-w-[70ch] px-[26px] pb-6 text-[.96rem] text-muted">{{ item.answer }}</p>
-      </details>
+  <section id="faq" class="section" aria-labelledby="faq-title">
+    <div class="wrap grid grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] gap-12 max-md:grid-cols-1 max-md:gap-2">
+      <UiSectionHeader v-if="head" :eyebrow="head.eyebrow" :title="head.title" :lead="head.lead" heading-id="faq-title" />
+      <div>
+        <details v-for="(item, i) in items" :key="item.id" class="group border-b border-line" :open="i === 0">
+          <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 py-5 [&::-webkit-details-marker]:hidden">
+            <h3 class="m-0 font-display text-[19px] font-medium leading-snug tracking-[-.01em]">{{ item.question }}</h3>
+            <span aria-hidden="true" class="grid size-8 shrink-0 place-items-center rounded-full border border-line transition duration-300 group-open:rotate-45 group-open:border-wp group-open:bg-wp">+</span>
+          </summary>
+          <p class="m-0 mb-[22px] max-w-[60ch] text-muted">{{ item.answer }}</p>
+        </details>
+      </div>
     </div>
-  </UiSectionShell>
+  </section>
 </template>

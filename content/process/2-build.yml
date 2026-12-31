@@ -1,0 +1,6 @@
+order: 2
+label: Build
+title: Ship the smallest solution
+body: A focused website, app or plugin that solves the problem without extra weight, and that your team can edit.
+chips: [Website, Web app, Plugin, CMS]
+icon: blocks

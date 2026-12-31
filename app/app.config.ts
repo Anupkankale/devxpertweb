@@ -10,12 +10,14 @@ export default defineAppConfig({
 
   nav: {
     items: [
-      { label: 'What we do', to: '/what-we-do', description: 'Plugins, blocks, WooCommerce, AI and performance work.' },
-      { label: 'Who we are', to: '/who-we-are', description: 'The developer, the story and the values behind the lab.' },
-      { label: 'What we think', to: '/what-we-think', description: 'Articles, case studies, projects and open-source contributions.' },
+      { label: 'What we do', to: '/what-we-do' },
+      { label: 'Who it\'s for', to: '/#solutions' },
+      { label: 'How we work', to: '/#how' },
+      { label: 'About', to: '/who-we-are' },
+      { label: 'Insights', to: '/what-we-think' },
     ] as NavItem[],
     // The call-to-action button is the way into /contact, so Contact isn't a separate menu item.
-    cta: { label: 'Work with the lab', to: '/contact' },
+    cta: { label: 'Start a project', to: '/contact' },
   },
 
   /**
@@ -23,7 +25,21 @@ export default defineAppConfig({
    * Reorder, remove, or add entries here; each name maps to a component
    * in `pages/index.vue`.
    */
-  sections: ['hero', 'giving', 'stack', 'projects', 'insights', 'why', 'about', 'faq', 'contact', 'tracker'] as SectionName[],
+  sections: ['hero', 'statement', 'system', 'solutions', 'how', 'projects', 'studio', 'faq', 'contact', 'tracker'] as SectionName[],
+
+  /**
+   * Chapters for the optional side rail (components/layout/StoryRail.vue, currently not rendered):
+   * label + the section id it tracks.
+   */
+  chapters: [
+    { id: 'top', label: 'Intro' },
+    { id: 'system', label: 'What' },
+    { id: 'solutions', label: 'Who' },
+    { id: 'how', label: 'How' },
+    { id: 'work', label: 'Work' },
+    { id: 'about', label: 'Studio' },
+    { id: 'contact', label: 'Talk' },
+  ],
 })
 
-export type SectionName = 'hero' | 'giving' | 'stack' | 'projects' | 'insights' | 'why' | 'about' | 'faq' | 'contact' | 'tracker'
+export type SectionName = 'hero' | 'statement' | 'system' | 'solutions' | 'how' | 'studio' | 'why' | 'stats' | 'stack' | 'process' | 'projects' | 'giving' | 'about' | 'insights' | 'faq' | 'contact' | 'tracker'

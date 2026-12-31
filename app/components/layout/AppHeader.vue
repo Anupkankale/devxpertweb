@@ -3,6 +3,8 @@ const { nav } = useAppConfig()
 const route = useRoute()
 
 const openMenu = ref<string | null>(null) // desktop dropdown
+const progress = ref<HTMLElement>()
+const scrolled = ref(false)
 const mobileOpen = ref(false)
 let closeTimer: ReturnType<typeof setTimeout> | undefined
 
@@ -36,13 +38,30 @@ watch(() => route.fullPath, () => {
 })
 watch(mobileOpen, (open) => {
   document.documentElement.style.overflow = open ? 'hidden' : ''
+  const { $lenis } = useNuxtApp()
+  if (open) $lenis?.stop()
+  else $lenis?.start()
 })
 
+// Reading progress along the header's bottom edge
+let raf = 0
+function onScroll() {
+  cancelAnimationFrame(raf)
+  raf = requestAnimationFrame(() => {
+    const max = document.documentElement.scrollHeight - innerHeight
+    if (progress.value) progress.value.style.transform = `scaleX(${max > 0 ? Math.min(1, scrollY / max) : 0})`
+    scrolled.value = scrollY > 24
+  })
+}
+
 onMounted(() => {
+  window.addEventListener('scroll', onScroll, { passive: true })
+  onScroll()
   document.addEventListener('keydown', onKey)
   document.addEventListener('click', onDocClick)
 })
 onBeforeUnmount(() => {
+  window.removeEventListener('scroll', onScroll)
   document.removeEventListener('keydown', onKey)
   document.removeEventListener('click', onDocClick)
   document.documentElement.style.overflow = ''
@@ -50,13 +69,14 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <header class="sticky top-0 z-50 border-b border-line-soft bg-ink/80 backdrop-blur-[10px]">
+  <header class="sticky top-0 z-50 border-b transition-[background-color,border-color] duration-300" :class="scrolled ? 'border-line bg-ink/75 backdrop-blur-[14px]' : 'border-transparent bg-transparent'">
+    <div ref="progress" aria-hidden="true" class="absolute inset-x-0 -bottom-px h-px origin-left bg-gradient-to-r from-wp via-wp-soft to-filament" style="transform: scaleX(0)" />
     <div class="wrap flex h-[66px] items-center justify-between gap-6">
       <LayoutBrandMark class="text-[.95rem]" />
 
       <!-- Desktop -->
       <nav aria-label="Primary" class="max-md:hidden">
-        <ul class="m-0 flex list-none items-center gap-[30px] p-0">
+        <ul class="m-0 flex list-none items-center gap-7 p-0 max-lg:gap-5">
           <li
             v-for="item in nav.items"
             :key="item.to"
@@ -68,8 +88,8 @@ onBeforeUnmount(() => {
             <NuxtLink
               v-if="!item.children"
               :to="item.to"
-              class="text-[.9rem] transition-colors duration-200 hover:text-text"
-              :class="isActive(item.to) ? 'text-text' : 'text-muted'"
+              class="relative whitespace-nowrap text-[15px] transition-colors duration-200 after:absolute after:-bottom-1.5 after:left-0 after:h-px after:w-full after:origin-right after:scale-x-0 after:bg-wp-soft after:transition-transform after:duration-300 hover:text-text hover:after:origin-left hover:after:scale-x-100"
+              :class="isActive(item.to) ? 'text-text after:scale-x-100' : 'text-muted'"
               :aria-current="route.path === item.to ? 'page' : undefined"
             >{{ item.label }}</NuxtLink>
 
@@ -126,7 +146,7 @@ onBeforeUnmount(() => {
         <!-- Desktop only; on mobile the same button sits at the bottom of the menu -->
         <NuxtLink
           :to="nav.cta.to"
-          class="rounded-lg border border-line px-4 py-[9px] font-mono text-[.8rem] text-text transition-colors duration-200 hover:border-wp hover:bg-wp/15 max-md:hidden"
+          class="btn-glow inline-flex min-h-10 items-center whitespace-nowrap rounded-[10px] border px-4 font-display text-sm font-semibold transition-colors duration-200 max-md:hidden"
         >{{ nav.cta.label }}</NuxtLink>
 
         <!-- Mobile toggle -->

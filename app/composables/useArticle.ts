@@ -32,7 +32,7 @@ export async function useArticle() {
       'description': entry.value.description,
       'datePublished': entry.value.date,
       'dateModified': updated.value || entry.value.date,
-      'author': { '@id': ids.person },
+      'author': { '@id': ids.org },
       'publisher': { '@id': ids.org },
       'image': `${ids.siteUrl}/og-image.png`,
       'mainEntityOfPage': { '@id': `${ids.siteUrl}${path}#webpage` },

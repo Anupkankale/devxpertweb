@@ -1,5 +1,5 @@
 ---
-title: Why I built a free lead dashboard for Forminator and Contact Form 7
+title: Why we built a free lead dashboard for Forminator and Contact Form 7
 description: A travel agency was drowning in form submissions and priced out of a CRM. Here's why the answer was a small, free WordPress plugin instead of another tool.
 date: 2026-09-29
 tags: [WordPress, Plugins, Case study]
@@ -15,7 +15,7 @@ The usual answer is "get a CRM". For a small agency, that meant a monthly bill, 
 
 The enquiries were already landing in WordPress through Forminator and Contact Form 7. The data existed. What was missing was a way to **treat each submission as a lead**: something with a status, a history and an owner.
 
-So instead of exporting the data somewhere else, the lab built the smallest thing that fixed it, right where the entries already lived.
+So instead of exporting the data somewhere else, we built the smallest thing that fixed it, right where the entries already lived.
 
 ## What the plugin does
 
@@ -31,6 +31,6 @@ No new login, no monthly fee, nothing extra to host.
 
 Once it worked for one agency, it was obvious the same problem exists on thousands of small WordPress sites. So it went on the official WordPress.org directory as a free, open-source (GPL) plugin, where it's rated 5 stars.
 
-WordPress itself was given to me for free. Giving a useful tool back to the same community felt like the right way to ship it.
+WordPress itself was given to us for free. Giving a useful tool back to the same community felt like the right way to ship it.
 
 [View DevXpert Lead Dashboard on WordPress.org](https://wordpress.org/plugins/devxpert-lead-dashboard-for-forminator/)

@@ -48,7 +48,7 @@ useHead({ link: [{ rel: 'alternate', type: 'application/rss+xml', title: 'DevXpe
         </div>
       </UiPageHero>
 
-      <section class="relative z-[1] pb-6" aria-label="Articles and case studies">
+      <section class="section" aria-label="Articles and case studies">
         <div class="wrap">
           <div v-if="entries.length" class="grid grid-cols-2 gap-5 max-md:grid-cols-1">
             <UiEntryCard
@@ -68,7 +68,7 @@ useHead({ link: [{ rel: 'alternate', type: 'application/rss+xml', title: 'DevXpe
           <div v-else class="rounded-2xl border border-dashed border-line px-8 py-16 text-center">
             <p class="eyebrow justify-center">On the bench</p>
             <h2 class="mt-4 font-display text-[1.6rem] font-semibold">The first write-ups are being written.</h2>
-            <p class="mx-auto mt-3 max-w-[44ch] text-muted">Subscribe to the <a href="/what-we-think/rss.xml" class="text-wp-soft underline underline-offset-4">RSS feed</a> to catch them when they ship. Meanwhile, here's what the lab has built.</p>
+            <p class="mx-auto mt-3 max-w-[44ch] text-muted">Subscribe to the <a href="/what-we-think/rss.xml" class="text-wp-soft underline underline-offset-4">RSS feed</a> to catch them when they ship. Meanwhile, here's what we've built.</p>
           </div>
         </div>
       </section>

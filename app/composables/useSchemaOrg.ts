@@ -4,13 +4,12 @@ export function useSchemaIds() {
   return {
     siteUrl,
     org: `${siteUrl}/#organization`,
-    person: `${siteUrl}/#person`,
     website: `${siteUrl}/#website`,
   }
 }
 
 /**
- * Site-wide entities (Organization, Person, WebSite). Rendered once from app.vue;
+ * Site-wide entities (Organization, WebSite). Rendered once from app.vue;
  * page-level nodes reference them by @id.
  */
 export function useBaseSchema() {
@@ -43,9 +42,8 @@ export function useBaseSchema() {
             'addressCountry': s.organization.country,
           },
           'areaServed': 'Worldwide',
-          'founder': { '@id': ids.person },
           'sameAs': s.organization.sameAs,
-          'knowsAbout': s.person.knowsAbout,
+          'knowsAbout': s.organization.knowsAbout,
           'hasOfferCatalog': {
             '@type': 'OfferCatalog',
             'name': 'Services',
@@ -54,17 +52,6 @@ export function useBaseSchema() {
               'itemOffered': { '@type': 'Service', 'name': item.title, 'description': item.body },
             })),
           },
-        },
-        {
-          '@type': 'Person',
-          '@id': ids.person,
-          'name': s.person.name,
-          'jobTitle': s.person.jobTitle,
-          'url': s.person.url,
-          'worksFor': { '@id': ids.org },
-          'homeLocation': { '@type': 'Place', 'name': `${s.organization.city}, India` },
-          'knowsAbout': s.person.knowsAbout,
-          'sameAs': s.person.sameAs,
         },
         {
           '@type': 'WebSite',

@@ -1,0 +1,14 @@
+order: 2
+label: Retail · Online stores
+title: A store that sells, and follows up on its own.
+body: From the product page to the repeat order, with the routine messages handled for you.
+offers:
+  - title: Online store
+    body: A fast store your team can update, built for search and mobile buyers.
+    chain: [Store, Payments, SEO]
+  - title: Order follow-ups
+    body: WhatsApp order updates and abandoned-cart reminders sent automatically.
+    chain: [Order, WhatsApp update, Cart recovery]
+  - title: AI product content
+    body: Product descriptions and listings drafted by AI, checked by people.
+    chain: [AI draft, Review, Publish]

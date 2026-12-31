@@ -23,7 +23,7 @@ useSeoMeta({
           {{ notFound ? 'The page you were looking for has moved or never shipped.' : 'An unexpected error occurred. Try again in a moment.' }}
         </p>
         <div class="mt-8 flex justify-center">
-          <UiBaseButton href="/" @click.prevent="clearError({ redirect: '/' })">← Back to the lab</UiBaseButton>
+          <UiBaseButton href="/" @click.prevent="clearError({ redirect: '/' })">← Back to the home page</UiBaseButton>
         </div>
       </div>
     </section>

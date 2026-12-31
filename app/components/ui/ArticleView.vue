@@ -38,7 +38,7 @@ const facts = computed(() => [
     <UiPageHero :eyebrow="kicker" :title="entry.title" :lead="entry.description" :crumbs="crumbs">
       <div class="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[.74rem] text-muted">
         <span v-if="entry.draft" class="rounded-full border border-danger/60 px-2.5 py-0.5 uppercase tracking-[.12em] text-danger">Draft · hidden in production</span>
-        <span>By Anup Kankale</span>
+        <span>By DevXpert Labs</span>
         <time :datetime="entry.date">{{ formatDate(entry.date) }}</time>
         <span v-if="entry.updated">Updated <time :datetime="entry.updated">{{ formatDate(entry.updated) }}</time></span>
         <span v-if="entry.readingTime" class="inline-flex items-center gap-1.5"><UiAppIcon name="clock" class="size-3.5" /> {{ entry.readingTime }} min read</span>

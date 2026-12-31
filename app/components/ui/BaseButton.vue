@@ -6,8 +6,8 @@ const props = withDefaults(defineProps<{
 
 const external = computed(() => /^(https?:|mailto:|tel:)/.test(props.href))
 const classes = computed(() => [
-  'inline-flex items-center gap-[.6em] rounded-[10px] border px-[22px] py-[13px] font-mono text-[.85rem] transition-[translate,background-color,border-color] duration-200 hover:-translate-y-0.5',
-  props.variant === 'primary' ? 'border-wp bg-wp text-white hover:bg-wp-hover' : 'border-line text-text hover:border-wp-soft',
+  'inline-flex min-h-[46px] items-center gap-2 rounded-[10px] border px-5 font-display text-[15px] font-semibold transition-colors duration-200',
+  props.variant === 'primary' ? 'btn-glow' : 'border-line bg-panel text-text hover:border-wp-soft',
 ])
 </script>
 

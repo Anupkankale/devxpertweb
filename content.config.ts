@@ -29,30 +29,27 @@ export default defineContentConfig({
           region: z.string(),
           country: z.string(),
           sameAs: z.array(z.string()),
-        }),
-        person: z.object({
-          name: z.string(),
-          jobTitle: z.string(),
-          url: z.string(),
-          sameAs: z.array(z.string()),
           knowsAbout: z.array(z.string()),
         }),
         hero: z.object({
+          /** highlighted word at the start of the hero badge */
+          badge: z.string(),
           eyebrow: z.string(),
           title: z.string(),
           titleEmphasis: z.string(),
           lead: z.string(),
+          footLeft: z.string(),
+          footRight: z.string(),
           primaryCta: link,
           secondaryCta: link,
         }),
-        pluginCard: z.object({
-          name: z.string(),
-          by: z.string(),
-          filename: z.string(),
-          hint: z.string(),
-          header: z.array(z.object({ key: z.string(), value: z.string(), url: z.boolean().optional() })),
-        }),
         footer: z.object({ meta: z.string() }),
+        /** count-up numbers shown on the home page */
+        stats: z.array(z.object({
+          value: z.number(),
+          suffix: z.string().optional(),
+          label: z.string(),
+        })).default([]),
       }),
     }),
 
@@ -65,6 +62,42 @@ export default defineContentConfig({
         lead: z.string().optional(),
         note: z.string().optional(),
         paragraphs: z.array(z.string()).optional(),
+        /** labelled chip lists, e.g. the stack in sections/studio.yml */
+        groupsTitle: z.string().optional(),
+        groups: z.array(z.object({ title: z.string(), items: z.array(z.string()) })).optional(),
+      }),
+    }),
+
+    // Build / Fill / Automate: the three parts of the system
+    pillars: defineCollection({
+      type: 'data',
+      source: 'pillars/*.yml',
+      schema: z.object({
+        order: z.number(),
+        step: z.string(),
+        flowLabel: z.string(),
+        flowSub: z.string(),
+        title: z.string(),
+        tagline: z.string(),
+        body: z.string(),
+        items: z.array(z.string()),
+        needs: z.string(),
+        /** illustration name, see pillarArt in app/utils/illustrations.ts */
+        art: z.string(),
+      }),
+    }),
+
+    // Who it's for: one card per audience
+    solutions: defineCollection({
+      type: 'data',
+      source: 'solutions/*.yml',
+      schema: z.object({
+        order: z.number(),
+        label: z.string(),
+        title: z.string(),
+        body: z.string(),
+        featured: z.boolean().default(false),
+        offers: z.array(z.object({ title: z.string(), body: z.string(), chain: z.array(z.string()) })),
       }),
     }),
 
@@ -89,6 +122,8 @@ export default defineContentConfig({
         title: z.string(),
         body: z.string(),
         skills: z.array(z.string()).default([]),
+        /** animated icon name, see components/ui/MotionIcon.vue */
+        icon: z.string().optional(),
       }),
     }),
 
@@ -101,17 +136,11 @@ export default defineContentConfig({
         title: z.string(),
         body: z.string(),
         link: link.optional(),
-      }),
-    }),
-
-    timeline: defineCollection({
-      type: 'data',
-      source: 'timeline/*.yml',
-      schema: z.object({
-        order: z.number(),
-        kicker: z.string(),
-        title: z.string(),
-        body: z.string(),
+        status: z.enum(['live', 'default']).default('default'),
+        /** illustration name, see projectArt in app/utils/illustrations.ts */
+        art: z.string().optional(),
+        /** also offer a demo through the contact form */
+        demo: z.boolean().default(false),
       }),
     }),
 
@@ -142,8 +171,12 @@ export default defineContentConfig({
       source: 'process/*.yml',
       schema: z.object({
         order: z.number(),
+        /** short stage name; the illustration follows the step order (processScenes) */
+        label: z.string(),
         title: z.string(),
         body: z.string(),
+        chips: z.array(z.string()).default([]),
+        icon: z.string().optional(),
       }),
     }),
 

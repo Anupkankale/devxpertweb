@@ -1,0 +1,15 @@
+order: 3
+step: 03 · Automate
+flowLabel: Automate
+flowSub: AI
+title: AI & automation
+tagline: The follow-up that never sleeps.
+body: AI chat, lead qualification, WhatsApp follow-ups and content pipelines that keep working after your team goes home.
+items:
+  - AI chatbots on your content
+  - Lead qualification & CRM
+  - WhatsApp & email follow-ups
+  - AI content pipelines (n8n)
+  - Reports & reminders
+needs: '**Needs the web**: automation needs a site and data to work with.'
+art: ai
