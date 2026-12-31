@@ -1,16 +1,16 @@
 name: DevXpert Labs
-title: DevXpert Labs · Digital Web, Marketing & AI Studio in Mumbai
-description: One Mumbai studio for your website, the marketing that fills it, and the AI that follows up every enquiry. Built for education businesses and growing retailers.
-ogDescription: Digital web, marketing and AI, built as one system for education businesses and growing retailers.
+title: DevXpert Labs · WordPress, Headless CMS, AI & Web Apps in Mumbai
+description: Mumbai web development studio for CMS websites (WordPress, headless WordPress, Nuxt Content), AI integration with custom MCP servers, and React web apps for daily business use.
+ogDescription: CMS websites, AI and MCP integration, and web apps for everyday business use, built to work together.
 author: DevXpert Labs
 locale: en_IN
 ogImage: /og-image.png
-ogImageAlt: 'DevXpert Labs: Build it. Fill it. Automate it. Digital web, marketing and AI.'
+ogImageAlt: 'DevXpert Labs: Build it. Connect it. Automate it. CMS websites, AI and MCP, and web apps.'
 
 # Structured data (schema.org) used by search and answer engines
 organization:
   legalName: DevXpert Labs
-  slogan: Build it. Fill it. Automate it.
+  slogan: Build it. Connect it. Automate it.
   email: devxpertlabs@gmail.com
   telephone: '+918446165950'
   city: Mumbai
@@ -21,26 +21,28 @@ organization:
     - https://wordpress.org/plugins/devxpert-lead-dashboard-for-forminator/
   knowsAbout:
     - Web development
-    - Web applications
-    - Headless WordPress
     - WordPress
+    - Headless WordPress
     - WooCommerce
-    - Learning management systems
-    - SEO
-    - Digital marketing
+    - Nuxt
+    - Nuxt Content
+    - AI integration
+    - Model Context Protocol (MCP) servers
     - AI chatbots & automation
-    - Lead management
+    - React web applications
+    - Technical SEO
+    - Strapi
 
 hero:
   badge: Active
   eyebrow: Digital web · Marketing · AI
-  title: Build it. Fill it.
+  title: Build it. Connect it.
   titleEmphasis: Automate it.
-  lead: One studio for your website, the marketing that fills it, and the AI that follows up every enquiry. Built for education businesses and growing retailers.
+  lead: We build websites your team can run, connect them to AI through our own MCP servers, and create web apps for everyday work.
   primaryCta: { href: '#system', label: 'See how it works →' }
   secondaryCta: { href: '#contact', label: 'Start a project' }
   footLeft: © 2026
-  footRight: Mumbai, IN · Web · Marketing · AI
+  footRight: Mumbai, IN · CMS · AI · Apps
 
 footer:
   meta: © 2026 DevXpert Labs · Mumbai

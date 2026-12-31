@@ -1,0 +1,5 @@
+order: 2
+title: Headless WordPress & Nuxt Content
+body: Keep a simple editor and get a faster front end. We pair WordPress with Nuxt, or use Nuxt Content when the site doesn't need WordPress.
+skills: [Headless WordPress, Nuxt, Nuxt Content, Vue, Tailwind]
+icon: code

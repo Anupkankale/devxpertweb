@@ -5,7 +5,7 @@ withDefaults(defineProps<{
   href?: string
   label?: string
 }>(), {
-  title: 'Ready to build, fill and automate?',
+  title: 'Ready to build, connect and automate?',
   lead: "Tell us about your business and what you need. We'll come back with a plan, a timeline and a fixed quote.",
   href: '/contact',
   label: 'Start a project →',

@@ -1,0 +1,4 @@
+order: 4
+question: Do you build with React?
+answer: >-
+  Yes, mainly for web apps such as dashboards, portals and internal tools. For websites we usually recommend a CMS first. When a project needs a custom React front end with its own content API, we can pair React with Strapi.

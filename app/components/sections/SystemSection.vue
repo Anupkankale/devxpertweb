@@ -1,5 +1,5 @@
 <script setup lang="ts">
-/** Build → Fill → Automate. `header: false` drops the heading (used under a page hero). */
+/** Build → Connect → Run. `header: false` drops the heading (used under a page hero). */
 withDefaults(defineProps<{ header?: boolean, more?: { label: string, to: string } }>(), { header: true })
 
 const { data } = await useAsyncData('system', () => Promise.all([

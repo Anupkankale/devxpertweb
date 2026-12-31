@@ -1,0 +1,12 @@
+order: 1
+label: Your website
+title: A site your team can edit.
+body: For businesses stuck waiting on a developer for every small change.
+featured: true
+offers:
+  - title: New CMS website
+    body: Planned around your customers, on a CMS your team can use.
+    chain: [Plan, Design, CMS, Launch]
+  - title: Go headless
+    body: Keep WordPress for editing and give visitors a faster site.
+    chain: [WordPress, API, Nuxt site]

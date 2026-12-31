@@ -1,0 +1,15 @@
+order: 3
+step: 03 · Run
+flowLabel: Run
+flowSub: Web apps
+title: Web apps
+tagline: Useful apps for everyday work.
+body: React apps built around how your business actually works, to replace the spreadsheets and manual steps your team repeats every day.
+items:
+  - Dashboards & reports
+  - Internal tools
+  - Customer portals
+  - Booking & order tracking
+  - React + Strapi when it fits
+needs: '**Start here** if daily work runs on spreadsheets and messages.'
+art: app

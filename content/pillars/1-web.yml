@@ -1,15 +1,15 @@
 order: 1
 step: 01 · Build
 flowLabel: Build
-flowSub: Digital web
-title: Digital web
-tagline: The foundation everything runs on.
-body: Fast websites, landing pages, course platforms and web apps your team can update without calling a developer.
+flowSub: CMS websites
+title: CMS websites
+tagline: A site your own team can run.
+body: Fast websites on the CMS that suits you, so your team can change pages, products and posts without calling a developer.
 items:
-  - Websites & landing pages
-  - Headless WordPress & Nuxt
-  - Course platforms (LMS)
+  - WordPress websites & plugins
+  - Headless WordPress
+  - Nuxt + Nuxt Content
   - Online stores
-  - Custom web apps & dashboards
-needs: '**Needs marketing**: a great site with no visitors does nothing.'
+  - Moves from an old site or CMS
+needs: '**Start here** if your site is slow, dated or hard to edit.'
 art: web

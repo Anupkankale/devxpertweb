@@ -1,0 +1,11 @@
+order: 2
+label: Your tools
+title: Tools that talk to AI.
+body: For businesses with useful data that no AI assistant can reach yet.
+offers:
+  - title: Custom MCP server
+    body: One safe bridge between your systems and AI assistants.
+    chain: [Your data, MCP server, AI assistant]
+  - title: Lead follow-up
+    body: Enquiries sorted, saved and answered without copy and paste.
+    chain: [Enquiry, AI, CRM, Reply]
