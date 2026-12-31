@@ -1,7 +1,16 @@
 <script setup lang="ts">
 const props = defineProps<{ industries: string[], topics: string[], email: string }>()
 
-const form = reactive({ name: '', email: '', industry: props.industries[0] ?? '', topic: props.topics[0] ?? '', message: '', botcheck: false })
+const form = reactive({ name: '', email: '', industry: props.industries[0] ?? '', topic: props.topics[0] ?? '', message: '', phone: '', callTime: '', botcheck: false })
+const callTimes = ['Any time', 'Morning', 'Afternoon', 'Evening']
+const isCall = computed(() => form.topic === CALL_TOPIC)
+
+// "Book a discovery call" buttons link here with ?topic=call. Read after mount: the page is prerendered.
+const route = useRoute()
+onMounted(() => {
+  if (route.query.topic === 'call' && props.topics.includes(CALL_TOPIC)) form.topic = CALL_TOPIC
+})
+
 const status = ref<'idle' | 'sending' | 'sent' | 'error'>('idle')
 const errorMessage = ref('')
 const touched = ref(false)
@@ -9,7 +18,8 @@ const touched = ref(false)
 const errors = computed(() => ({
   name: !form.name.trim() ? 'Please tell us your name.' : '',
   email: !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email) ? 'Please enter a valid email address.' : '',
-  message: form.message.trim().length < 10 ? 'A sentence or two about the project helps (10+ characters).' : '',
+  phone: isCall.value && form.phone.replace(/\D/g, '').length < 7 ? 'Please add a number we can call.' : '',
+  message: form.message.trim().length < 10 ? 'A sentence or two helps us prepare (10+ characters).' : '',
 }))
 const valid = computed(() => !Object.values(errors.value).some(Boolean))
 
@@ -19,7 +29,7 @@ async function submit() {
 
   status.value = 'sending'
   try {
-    await $fetch('/api/enquiry', { method: 'POST', body: form })
+    await $fetch('/api/enquiry', { method: 'POST', body: { ...form, phone: isCall.value ? form.phone : '', callTime: isCall.value ? form.callTime || callTimes[0] : '' } })
     status.value = 'sent'
   }
   catch (e) {
@@ -38,9 +48,9 @@ const label = 'grid content-start gap-1.5 font-mono text-[13px] font-medium trac
       <div class="mx-auto grid size-14 place-items-center rounded-2xl bg-active/15 text-active">
         <UiAppIcon name="check" class="size-6" />
       </div>
-      <p class="m-0 mt-5 font-display text-[1.5rem] font-semibold">Enquiry received.</p>
+      <p class="m-0 mt-5 font-display text-[1.5rem] font-semibold">{{ isCall ? 'Call request received.' : 'Enquiry received.' }}</p>
       <p class="mx-auto mt-2 max-w-[40ch] text-muted">
-        Thanks, {{ form.name.trim().split(' ')[0] }}. You'll get a reply at {{ form.email }}.
+        Thanks, {{ form.name.trim().split(' ')[0] }}. {{ isCall ? `We'll contact you at ${form.phone} or ${form.email} to confirm a time.` : `You'll get a reply at ${form.email}.` }}
       </p>
     </div>
 
@@ -80,7 +90,28 @@ const label = 'grid content-start gap-1.5 font-mono text-[13px] font-medium trac
           <option v-for="o in topics" :key="o">{{ o }}</option>
         </select>
       </label>
-      <label :class="label" class="col-span-full">Tell us about the project
+      <template v-if="isCall">
+        <label :class="label">Phone or WhatsApp
+          <input
+            v-model="form.phone"
+            name="phone"
+            type="tel"
+            autocomplete="tel"
+            maxlength="30"
+            required
+            :class="[field, touched && errors.phone ? 'border-danger' : 'border-line']"
+            :aria-invalid="touched && !!errors.phone"
+            aria-describedby="cf-phone-err"
+          >
+          <span id="cf-phone-err" class="font-body text-[13px] tracking-normal text-danger empty:hidden">{{ touched ? errors.phone : '' }}</span>
+        </label>
+        <label :class="label">Best time to call
+          <select v-model="form.callTime" name="callTime" :class="field" class="border-line">
+            <option v-for="(o, i) in callTimes" :key="o" :value="i ? o : ''">{{ o }}</option>
+          </select>
+        </label>
+      </template>
+      <label :class="label" class="col-span-full">{{ isCall ? 'What problem should we look at?' : 'Tell us about the project' }}
         <textarea
           v-model="form.message"
           name="message"
@@ -100,7 +131,7 @@ const label = 'grid content-start gap-1.5 font-mono text-[13px] font-medium trac
         type="submit"
         class="btn-glow col-span-full inline-flex min-h-[46px] cursor-pointer items-center justify-center rounded-[10px] border px-5 font-display text-base font-semibold transition-colors disabled:cursor-wait disabled:opacity-60"
         :disabled="status === 'sending'"
-      >{{ status === 'sending' ? 'Sending…' : 'Send enquiry →' }}</button>
+      >{{ status === 'sending' ? 'Sending…' : isCall ? 'Request my call →' : 'Send enquiry →' }}</button>
       <p v-if="status === 'error'" class="col-span-full m-0 text-center text-sm text-danger" role="alert">
         Couldn't send: {{ errorMessage }} Please email {{ email }} directly.
       </p>

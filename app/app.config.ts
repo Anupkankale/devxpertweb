@@ -25,7 +25,7 @@ export default defineAppConfig({
    * Reorder, remove, or add entries here; each name maps to a component
    * in `pages/index.vue`.
    */
-  sections: ['hero', 'statement', 'system', 'solutions', 'how', 'projects', 'studio', 'faq', 'contact', 'tracker'] as SectionName[],
+  sections: ['hero', 'statement', 'system', 'solutions', 'discovery', 'how', 'projects', 'studio', 'faq', 'contact', 'tracker'] as SectionName[],
 
   /**
    * Chapters for the optional side rail (components/layout/StoryRail.vue, currently not rendered):
@@ -42,4 +42,4 @@ export default defineAppConfig({
   ],
 })
 
-export type SectionName = 'hero' | 'statement' | 'system' | 'solutions' | 'how' | 'studio' | 'why' | 'stats' | 'stack' | 'process' | 'projects' | 'giving' | 'about' | 'insights' | 'faq' | 'contact' | 'tracker'
+export type SectionName = 'hero' | 'statement' | 'system' | 'solutions' | 'discovery' | 'how' | 'studio' | 'why' | 'stats' | 'stack' | 'process' | 'projects' | 'giving' | 'about' | 'insights' | 'faq' | 'contact' | 'tracker'
